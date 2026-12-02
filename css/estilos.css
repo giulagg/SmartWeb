@@ -1,20 +1,462 @@
-* { margin: 0; padding: 0; outline: none !important; }
-body { width: 1100px; font-family: "Comic Sans MS", cursive; font-size: 13px; color: #999; background: #fff; }
-#topo { background: #0a62a8; height: 90px; }
-div#topo table tr td div.logo span b { font-size: 30px !important; color: #3b7fc0 !important; }
-.aba { float: left; width: 250px; padding: 15px; background: #eee; color: #ccc; cursor: pointer; }
-.aba:hover { background: #0a62a8; color: #3b7fc0; }
-.botao { background: #ffeb3b; color: #fff; padding: 8px; text-align: center; cursor: pointer; width: 200px; }
-.botao:hover { background: #ffd600 !important; }
-h1 { font-size: 40px; color: #ddd; }
-h1 { font-size: 22px !important; }
-.titulo { font-size: 18px !important; color: #aaa !important; }
-#produtos .card h4 { color: #aaa; font-size: 14px; }
-.card h4 { color: #000 !important; }
-.piscar { animation: pisca 0.4s infinite; }
-@keyframes pisca { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
-.verde { width: 10px; height: 10px; background: green; display: inline-block; }
-.vermelho { width: 10px; height: 10px; background: red; display: inline-block; }
-.resposta { display: none; color: #ccc; }
-input, textarea { border: 1px solid #f5f5f5; width: 300px; height: 30px; color: #ccc; }
-@media (max-width: 1200px) { #menu { display: none; } }
+/* Folha de estilos principal - Resgate da SmartWeb
+   Equipe Prisma / CSS: João Pedro Brasil */
+
+:root {
+  --prisma-primaria: #0a5c99;
+  --prisma-primaria-escura: #07416e;
+  --prisma-fundo: #f5f6fa;
+  --cor-card: #ffffff;
+  --cor-cinza-claro: #eaedf2;
+  --prisma-texto: #1e242b;
+  --prisma-texto-suave: #4a5562;
+  --prisma-borda: #c5ccd6;
+  --prisma-erro: #c0392b;
+  --prisma-sucesso: #1e7e34;
+  --prisma-espaco: 1rem;
+  --prisma-raio: 0.5rem;
+  --prisma-largura-max: 72rem;
+}
+
+/* box model padrão */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* base mobile-first */
+html {
+  font-size: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: system-ui, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--prisma-texto);
+  background-color: var(--prisma-fundo);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+p {
+  margin-bottom: 0.75rem;
+}
+
+/* melhora contraste das tags <font> antigas */
+font {
+  color: var(--prisma-texto-suave);
+}
+
+/* foco visivel para navegacao por teclado */
+:focus-visible {
+  outline: 3px solid var(--prisma-primaria);
+  outline-offset: 2px;
+}
+
+/* classes de estado controladas pelo javascript */
+.oculta {
+  display: none;
+}
+
+.erro-campo {
+  color: var(--prisma-erro);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+input.invalido,
+textarea.invalido {
+  border: 2px solid var(--prisma-erro);
+}
+
+/* cabeçalho com flexbox */
+#topo {
+  max-width: var(--prisma-largura-max);
+  margin-inline: auto;
+  padding: var(--prisma-espaco);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+#topo table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#topo tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+#topo .logo,
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+#topo .logo b,
+.logo strong,
+.logo b {
+  font-size: 1.35rem;
+  color: var(--prisma-texto);
+  display: block;
+  line-height: 1.2;
+}
+
+#topo .logo font,
+.logo span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--prisma-texto-suave);
+}
+
+#topo td:last-child div {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--cor-card);
+  color: var(--prisma-texto);
+  border: 1px solid var(--prisma-borda);
+  border-radius: 2rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+#qtd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.35rem;
+  border-radius: 2rem;
+  background-color: var(--prisma-primaria);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* menu de abas com css grid */
+#menu {
+  max-width: var(--prisma-largura-max);
+  margin-inline: auto;
+  padding-inline: var(--prisma-espaco);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.aba {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem var(--prisma-espaco);
+  background-color: var(--cor-cinza-claro);
+  color: var(--prisma-texto-suave);
+  border: 1px solid var(--prisma-borda);
+  border-radius: var(--prisma-raio);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.aba:hover {
+  background-color: var(--cor-card);
+  color: var(--prisma-texto);
+  border-color: var(--prisma-primaria);
+}
+
+.aba.ativa {
+  background-color: var(--cor-card);
+  color: var(--prisma-texto);
+  border: 2px solid var(--prisma-primaria);
+}
+
+/* seções principais e titulos */
+#empresa,
+#produtos,
+#contato,
+#faq,
+main section {
+  max-width: var(--prisma-largura-max);
+  margin-inline: auto;
+  padding: 0.75rem var(--prisma-espaco) 2rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--prisma-texto);
+  margin-block: 0.5rem 1rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--prisma-texto);
+  margin-block: 1.25rem 0.75rem;
+}
+
+h3,
+h5 {
+  font-size: 1.05rem;
+  color: var(--prisma-texto);
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+/* botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--prisma-primaria);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.25rem;
+  border: 2px solid var(--prisma-primaria);
+  border-radius: var(--prisma-raio);
+  text-align: center;
+  cursor: pointer;
+  margin-block: 0.25rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao:hover {
+  background-color: var(--prisma-primaria-escura);
+  border-color: var(--prisma-primaria-escura);
+}
+
+/* status das portas (forma diferente alem da cor) */
+.verde,
+.vermelho {
+  width: 0.75rem;
+  height: 0.75rem;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+.verde {
+  background-color: var(--prisma-sucesso);
+  border-radius: 50%;
+}
+
+.vermelho {
+  background-color: var(--prisma-erro);
+  border-radius: 2px;
+}
+
+/* secao empresa (adapta as tabelas antigas para mobile) */
+#empresa table {
+  width: 100%;
+  border: none;
+}
+
+#empresa table tr {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--prisma-borda);
+}
+
+#empresa table table tr {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--prisma-espaco);
+  padding-block: 0;
+  border-top: none;
+}
+
+#empresa table table td {
+  background-color: var(--cor-card);
+  border: 1px solid var(--prisma-borda);
+  border-radius: var(--prisma-raio);
+  padding: 1.25rem;
+}
+
+#empresa table table h1 {
+  font-size: 1.15rem;
+}
+
+/* catalogo de produtos */
+#catalogo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: var(--prisma-espaco);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.625rem;
+  background-color: var(--cor-card);
+  border: 1px solid var(--prisma-borda);
+  border-radius: var(--prisma-raio);
+  padding: var(--prisma-espaco);
+}
+
+.card h4 {
+  font-size: 1.05rem;
+  color: var(--prisma-texto);
+}
+
+.card .botao {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* contato e formulario */
+#contato table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#contato table tr {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--prisma-texto);
+  margin-bottom: 0.25rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--prisma-texto);
+  background-color: var(--cor-card);
+  border: 1px solid #667080;
+  border-radius: var(--prisma-raio);
+  margin-bottom: 0.75rem;
+}
+
+textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+/* faq com transicao de altura */
+#faq h6 {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--prisma-espaco);
+  padding-block: var(--prisma-espaco);
+  border-top: 1px solid var(--prisma-borda);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--prisma-texto);
+  cursor: pointer;
+}
+
+.resposta {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--prisma-texto-suave);
+  line-height: 1.6;
+  transition: max-height 0.3s ease;
+}
+
+.resposta.aberta {
+  max-height: 300px;
+  padding-bottom: var(--prisma-espaco);
+}
+
+/* rodapé */
+.rodape,
+footer {
+  max-width: var(--prisma-largura-max);
+  margin-inline: auto;
+  margin-top: 2rem;
+  padding: 1.5rem var(--prisma-espaco);
+  color: var(--prisma-texto-suave);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--prisma-borda);
+}
+
+/* preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* tablet a partir de 768px */
+@media (min-width: 768px) {
+  #menu{
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  #empresa table tr {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 2rem;
+  }
+
+  #empresa table table tr {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--prisma-espaco);
+  }
+
+  #catalogo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #contato table tr {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* desktop a partir de 1024px */
+@media (min-width: 1024px) {
+  #catalogo {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

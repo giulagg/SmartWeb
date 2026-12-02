@@ -247,3 +247,38 @@ responsável: giulia
 responsável pelo registro: Marriton
 
 registro de correção: na linha "if (email.indexOf("@") === -1) {"  o = está atribuindo, e o JavaScript não aceita atribuir a email.indexOf(...), então o arquivo inteiro nem é lido. pra corrigir sera feita o uso de comparação escrita, corrigindo ficaria "if (email.indexOf("@") === -1) {" 
+
+### Refatoração do CSS e ajustes de responsividade
+
+Data: 02/12/2026
+
+Categoria: CSS3 / Responsividade e Acessibilidade
+
+Branch: `estilo.css`
+
+Sintoma observado:
+Conforme levantado no diagnóstico inicial (problemas 01, 28 a 33 e 36), o site original tinha largura fixa de 1100px e usava tabelas para montar o layout, quebrando em 360px e 768px. Além disso, o CSS antigo abusava de `!important`, não usava variáveis nem unidades relativas, deixava vários textos com contraste muito baixo no fundo branco e removia o foco do teclado com `outline: none !important`.
+
+Correção realizada:
+Reescrevi o arquivo `css/estilos.css` do zero sem frameworks. Criei variáveis no `:root` com a paleta da equipe para corrigir o contraste dos textos, botões e mensagens de erro, e apliquei `box-sizing: border-box` no seletor `*` usando medidas em `rem` e `%` para a página responder bem ao zoom de 200%.
+
+O layout foi feito pensando primeiro no celular (a partir de 360px), usando Flexbox no cabeçalho e nos cards, e CSS Grid no menu (2x2 no mobile) e no catálogo. Nos breakpoints de 768px e 1024px, o menu vai para 4 colunas, o catálogo passa para 2 e depois 4 colunas, e a parte de contato divide em duas colunas (`2fr 1fr`). Também coloquei `:focus-visible` para o foco do teclado, a regra de `prefers-reduced-motion` da apostila e deixei o indicador `.vermelho` quadrado para o status das portas não depender só de cor.
+
+Como o `index.html` ainda está com a estrutura antiga de tabelas e tags `<font>`, deixei algumas regras provisórias para segurar a responsividade e o contraste agora (como `border: none` na tabela da empresa e a adaptação das linhas em flex e grid). Já deixei prontas também as classes que o JavaScript vai alternar com `classList` (`.oculta`, `.ativa`, `.aberta`, `.invalido` e `.erro-campo`), incluindo a transição de `max-height` no FAQ, e tirei o abuso de `!important` usando a própria especificidade dos seletores (como `#empresa table table tr` sobrescrevendo `#empresa table tr`).
+
+Verificação:
+Testei a página no Live Server pelo DevTools do Chrome em 360px, 768px, 1280px e com zoom de 200%. O layout se ajustou sem barra de rolagem horizontal e os textos ficaram legíveis.
+
+Observação: para funcionar certinho em 360px no celular depois da integração, a branch do HTML vai precisar colocar a tag `<meta name="viewport" content="width=device-width, initial-scale=1.0">` no `<head>` (não deixei essa alteração na minha branch para não dar conflito com o HTML).
+
+Evidências:
+- evidencias/depois/responsividade-360px-depois.png
+- evidencias/depois/responsividade-768px-depois.png
+- evidencias/depois/responsividade-1280px-depois.png
+- evidencias/depois/acessibilidade-zoom-200-depois.png
+
+Fundamentação: Unidades 3, 5 e 8 da apostila.
+
+Situação: CSS finalizado e testado; aguardando a integração com o HTML e o JS da equipe.
+
+Responsável pelo registro: João Pedro Brasil
