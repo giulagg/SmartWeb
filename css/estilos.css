@@ -1,50 +1,42 @@
-/* ==========================================================================
-   RESGATE DA SMARTWEB — Folha de Estilos Principal
-   Equipe: Equipe Prisma | Responsável CSS: João Pedro Brasil
-   ========================================================================== */
+/* Folha de estilos principal - Resgate da SmartWeb
+   Equipe Prisma / CSS: João Pedro Brasil */
 
 :root {
-  /* Ficha da Equipe Prisma (Unidade 3 — Variáveis CSS) */
-  --prisma-cor-primaria: #0a62a8;
-  --prisma-cor-primaria-escura: #07477a;
-  --prisma-cor-primaria-suave: #e0f2fe;
-  --prisma-cor-destaque: #f59e0b;
-  --prisma-cor-fundo: #f8fafc;
-  --prisma-cor-superficie: #ffffff;
-  --prisma-cor-superficie-alt: #f1f5f9;
-  --prisma-cor-texto: #0f172a;
-  --prisma-cor-texto-suave: #475569; /* Contraste > 7:1 no branco (WCAG AA/AAA) */
-  --prisma-cor-borda: #cbd5e1;
-  --prisma-cor-erro: #b42318;
-  --prisma-cor-sucesso: #15803d;
-
+  --prisma-primaria: #0a5c99;
+  --prisma-primaria-escura: #07416e;
+  --prisma-fundo: #f5f6fa;
+  --cor-card: #ffffff;
+  --cor-cinza-claro: #eaedf2;
+  --prisma-texto: #1e242b;
+  --prisma-texto-suave: #4a5562;
+  --prisma-borda: #c5ccd6;
+  --prisma-erro: #c0392b;
+  --prisma-sucesso: #1e7e34;
+  --prisma-espaco: 1rem;
   --prisma-raio: 0.5rem;
-  --prisma-raio-pill: 9999px;
   --prisma-largura-max: 72rem;
 }
 
-/* 1. Box Model previsível (Unidade 3) */
-*,
-*::before,
-*::after {
+/* box model padrão */
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* 2. Base Mobile-First (360px+) */
+/* base mobile-first */
 html {
-  font-size: 100%; /* 1rem = 16px */
+  font-size: 100%;
 }
 
 body {
   width: 100%;
   min-height: 100vh;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: system-ui, Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--prisma-cor-texto);
-  background-color: var(--prisma-cor-fundo);
+  color: var(--prisma-texto);
+  background-color: var(--prisma-fundo);
 }
 
 img {
@@ -53,35 +45,43 @@ img {
   display: block;
 }
 
-/* Corrige contraste de tags legadas (<font>) enquanto o HTML não é limpo */
-font {
-  color: var(--prisma-cor-texto-suave);
+p {
+  margin-bottom: 0.75rem;
 }
 
-/* 3. Foco visível para teclado (WCAG 2.4.7 — substitui o antigo outline: none) */
+/* melhora contraste das tags <font> antigas */
+font {
+  color: var(--prisma-texto-suave);
+}
+
+/* foco visivel para navegacao por teclado */
 :focus-visible {
-  outline: 3px solid var(--prisma-cor-primaria);
+  outline: 3px solid var(--prisma-primaria);
   outline-offset: 2px;
 }
 
-/* 4. Classes de estado para o JavaScript (Unidades 5 e 6 — classList) */
+/* classes de estado controladas pelo javascript */
 .oculta {
   display: none;
 }
 
 .erro-campo {
-  color: var(--prisma-cor-erro);
+  color: var(--prisma-erro);
   font-size: 0.875rem;
   font-weight: 600;
   margin-top: 0.25rem;
 }
 
-/* 5. Cabeçalho (#topo / header) — Flexbox 1D */
-#topo,
-.topo {
+input.invalido,
+textarea.invalido {
+  border: 2px solid var(--prisma-erro);
+}
+
+/* cabeçalho com flexbox */
+#topo {
   max-width: var(--prisma-largura-max);
   margin-inline: auto;
-  padding: 1rem;
+  padding: var(--prisma-espaco);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -113,7 +113,7 @@ font {
 .logo strong,
 .logo b {
   font-size: 1.35rem;
-  color: var(--prisma-cor-texto);
+  color: var(--prisma-texto);
   display: block;
   line-height: 1.2;
 }
@@ -124,19 +124,17 @@ font {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--prisma-cor-texto-suave);
+  color: var(--prisma-texto-suave);
 }
 
-/* Pílula "Meu pedido (0)" no canto direito do topo */
-#topo td:last-child div,
-.badge-pedido {
+#topo td:last-child div {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--prisma-cor-superficie);
-  color: var(--prisma-cor-texto);
-  border: 1px solid var(--prisma-cor-borda);
-  border-radius: var(--prisma-raio-pill);
+  background-color: var(--cor-card);
+  color: var(--prisma-texto);
+  border: 1px solid var(--prisma-borda);
+  border-radius: 2rem;
   padding: 0.45rem 0.9rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -149,19 +147,18 @@ font {
   min-width: 1.5rem;
   height: 1.5rem;
   padding-inline: 0.35rem;
-  border-radius: var(--prisma-raio-pill);
-  background-color: var(--prisma-cor-primaria);
+  border-radius: 2rem;
+  background-color: var(--prisma-primaria);
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
-/* 6. Navegação por Abas (#menu / nav) — Grade 2x2 no celular, 4 colunas no desktop */
-#menu,
-.menu-abas {
+/* menu de abas com css grid */
+#menu {
   max-width: var(--prisma-largura-max);
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: var(--prisma-espaco);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
@@ -169,14 +166,12 @@ font {
 }
 
 .aba {
-  position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding: 0.75rem 1rem;
-  background-color: var(--prisma-cor-superficie-alt);
-  color: var(--prisma-cor-texto-suave);
-  border: 1px solid var(--prisma-cor-borda);
+  padding: 0.75rem var(--prisma-espaco);
+  background-color: var(--cor-cinza-claro);
+  color: var(--prisma-texto-suave);
+  border: 1px solid var(--prisma-borda);
   border-radius: var(--prisma-raio);
   font-family: inherit;
   font-size: 0.9rem;
@@ -187,19 +182,18 @@ font {
 }
 
 .aba:hover {
-  background-color: var(--prisma-cor-superficie);
-  color: var(--prisma-cor-texto);
-  border-color: var(--prisma-cor-primaria);
+  background-color: var(--cor-card);
+  color: var(--prisma-texto);
+  border-color: var(--prisma-primaria);
 }
 
-.aba.ativa,
-.aba[aria-selected="true"] {
-  background-color: var(--prisma-cor-superficie);
-  color: var(--prisma-cor-texto);
-  border: 2px solid var(--prisma-cor-primaria);
+.aba.ativa {
+  background-color: var(--cor-card);
+  color: var(--prisma-texto);
+  border: 2px solid var(--prisma-primaria);
 }
 
-/* 7. Seções Principais */
+/* seções principais e titulos */
 #empresa,
 #produtos,
 #contato,
@@ -207,43 +201,43 @@ font {
 main section {
   max-width: var(--prisma-largura-max);
   margin-inline: auto;
-  padding: 0.75rem 1rem 2rem;
+  padding: 0.75rem var(--prisma-espaco) 2rem;
 }
 
 h1 {
   font-size: 1.75rem;
   line-height: 1.2;
-  color: var(--prisma-cor-texto);
+  color: var(--prisma-texto);
   margin-block: 0.5rem 1rem;
 }
 
 h2 {
   font-size: 1.35rem;
   line-height: 1.25;
-  color: var(--prisma-cor-texto);
+  color: var(--prisma-texto);
   margin-block: 1.25rem 0.75rem;
 }
 
 h3,
 h5 {
   font-size: 1.05rem;
-  color: var(--prisma-cor-texto);
+  color: var(--prisma-texto);
   margin-top: 1rem;
   margin-bottom: 0.25rem;
 }
 
-/* 8. Botões (.botao) — Primário sólido e Secundário contornado (WCAG AA) */
+/* botões */
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--prisma-cor-primaria);
+  background-color: var(--prisma-primaria);
   color: #ffffff;
   font-family: inherit;
   font-weight: 600;
   font-size: 0.9rem;
   padding: 0.65rem 1.25rem;
-  border: 2px solid var(--prisma-cor-primaria);
+  border: 2px solid var(--prisma-primaria);
   border-radius: var(--prisma-raio);
   text-align: center;
   cursor: pointer;
@@ -252,63 +246,55 @@ h5 {
 }
 
 .botao:hover {
-  background-color: var(--prisma-cor-primaria-escura);
-  border-color: var(--prisma-cor-primaria-escura);
+  background-color: var(--prisma-primaria-escura);
+  border-color: var(--prisma-primaria-escura);
 }
 
-.botao-secundario {
-  background-color: var(--prisma-cor-superficie);
-  color: var(--prisma-cor-primaria);
-  border: 1.5px solid var(--prisma-cor-primaria);
-}
-
-.botao-secundario:hover {
-  background-color: var(--prisma-cor-primaria-suave);
-  color: var(--prisma-cor-primaria-escura);
-}
-
-/* 9. Status das portas (indicadores visuais) */
+/* status das portas (forma diferente alem da cor) */
 .verde,
 .vermelho {
   width: 0.75rem;
   height: 0.75rem;
-  border-radius: 50%;
   display: inline-block;
   vertical-align: middle;
   margin-right: 0.35rem;
 }
 
 .verde {
-  background-color: var(--prisma-cor-sucesso);
+  background-color: var(--prisma-sucesso);
+  border-radius: 50%;
 }
 
 .vermelho {
-  background-color: var(--prisma-cor-erro);
+  background-color: var(--prisma-erro);
+  border-radius: 2px;
 }
 
-/* 10. Seção Empresa (compatível com tabelas antigas e layout semântico) */
+/* secao empresa (adapta as tabelas antigas para mobile) */
 #empresa table {
   width: 100%;
-  border-collapse: collapse;
+  border: none;
 }
 
-#empresa > table > tbody > tr {
+#empresa table tr {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding-block: 1.25rem;
-  border-top: 1px solid var(--prisma-cor-borda);
+  border-top: 1px solid var(--prisma-borda);
 }
 
 #empresa table table tr {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: var(--prisma-espaco);
+  padding-block: 0;
+  border-top: none;
 }
 
 #empresa table table td {
-  background-color: var(--prisma-cor-superficie);
-  border: 1px solid var(--prisma-cor-borda);
+  background-color: var(--cor-card);
+  border: 1px solid var(--prisma-borda);
   border-radius: var(--prisma-raio);
   padding: 1.25rem;
 }
@@ -317,44 +303,12 @@ h5 {
   font-size: 1.15rem;
 }
 
-/* 11. Busca, Filtros em Pílula e Grade de Produtos (CSS Grid 2D) */
-.barra-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.filtro-pill {
-  padding: 0.5rem 1rem;
-  border-radius: var(--prisma-raio-pill);
-  border: 1px solid var(--prisma-cor-borda);
-  background-color: var(--prisma-cor-superficie);
-  color: var(--prisma-cor-texto-suave);
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.filtro-pill:hover {
-  border-color: var(--prisma-cor-primaria);
-  color: var(--prisma-cor-texto);
-}
-
-.filtro-pill.ativo,
-.filtro-pill[aria-pressed="true"] {
-  background-color: var(--prisma-cor-primaria);
-  border-color: var(--prisma-cor-primaria);
-  color: #ffffff;
-}
-
+/* catalogo de produtos */
 #catalogo {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
-  margin-top: 1rem;
+  margin-top: var(--prisma-espaco);
 }
 
 .card {
@@ -362,39 +316,15 @@ h5 {
   flex-direction: column;
   justify-content: space-between;
   gap: 0.625rem;
-  background-color: var(--prisma-cor-superficie);
-  border: 1px solid var(--prisma-cor-borda);
+  background-color: var(--cor-card);
+  border: 1px solid var(--prisma-borda);
   border-radius: var(--prisma-raio);
-  padding: 1rem;
-}
-
-.card-ilustracao {
-  background-color: var(--prisma-cor-superficie-alt);
-  border-radius: var(--prisma-raio);
-  padding: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 7.5rem;
-}
-
-.card-sku {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
-  color: var(--prisma-cor-texto-suave);
-  text-transform: uppercase;
+  padding: var(--prisma-espaco);
 }
 
 .card h4 {
   font-size: 1.05rem;
-  color: var(--prisma-cor-texto);
-}
-
-.card-preco {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--prisma-cor-texto);
-  margin-top: 0.25rem;
+  color: var(--prisma-texto);
 }
 
 .card .botao {
@@ -402,44 +332,40 @@ h5 {
   margin-top: 0.5rem;
 }
 
-/* 12. Contato e Formulários */
+/* contato e formulario */
 #contato table {
   width: 100%;
   border-collapse: collapse;
 }
 
-#contato > table > tbody > tr,
-.grade-contato {
+#contato table tr {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
-.campo-grupo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
-}
-
 label {
+  display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--prisma-cor-texto);
+  color: var(--prisma-texto);
+  margin-bottom: 0.25rem;
 }
 
 input[type="text"],
 input[type="email"],
+input[type="search"],
 select,
 textarea {
   width: 100%;
   padding: 0.65rem 0.75rem;
   font-family: inherit;
   font-size: 1rem;
-  color: var(--prisma-cor-texto);
-  background-color: var(--prisma-cor-superficie);
-  border: 1px solid #64748b; /* Contraste >= 3:1 na borda (WCAG 1.4.11) */
+  color: var(--prisma-texto);
+  background-color: var(--cor-card);
+  border: 1px solid #667080;
   border-radius: var(--prisma-raio);
+  margin-bottom: 0.75rem;
 }
 
 textarea {
@@ -447,86 +373,57 @@ textarea {
   resize: vertical;
 }
 
-.item-contato {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.875rem;
-  border-bottom: 1px solid var(--prisma-cor-borda);
-}
-
-/* 13. Perguntas Frequentes (FAQ Acordeão) */
-#faq h6,
-.faq-pergunta {
+/* faq com transicao de altura */
+#faq h6 {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0;
-  background: transparent;
-  border: none;
-  border-top: 1px solid var(--prisma-cor-borda);
-  font-family: inherit;
+  gap: var(--prisma-espaco);
+  padding-block: var(--prisma-espaco);
+  border-top: 1px solid var(--prisma-borda);
   font-size: 1rem;
   font-weight: 700;
-  color: var(--prisma-cor-texto);
-  text-align: left;
+  color: var(--prisma-texto);
   cursor: pointer;
 }
 
-.faq-pergunta::after {
-  content: "+";
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--prisma-cor-primaria);
-}
-
-.faq-pergunta[aria-expanded="true"]::after {
-  content: "−";
-}
-
 .resposta {
-  display: none;
-  padding-bottom: 1rem;
-  color: var(--prisma-cor-texto-suave);
+  max-height: 0;
+  overflow: hidden;
+  color: var(--prisma-texto-suave);
   line-height: 1.6;
+  transition: max-height 0.3s ease;
 }
 
 .resposta.aberta {
-  display: block;
+  max-height: 300px;
+  padding-bottom: var(--prisma-espaco);
 }
 
-/* 14. Rodapé */
+/* rodapé */
 .rodape,
 footer {
   max-width: var(--prisma-largura-max);
   margin-inline: auto;
   margin-top: 2rem;
-  padding: 1.5rem 1rem;
-  color: var(--prisma-cor-texto-suave);
+  padding: 1.5rem var(--prisma-espaco);
+  color: var(--prisma-texto-suave);
   font-size: 0.85rem;
-  border-top: 1px solid var(--prisma-cor-borda);
+  border-top: 1px solid var(--prisma-borda);
 }
 
-/* 15. Respeito à preferência de movimento reduzido (WCAG 2.3.3) */
+/* preferência de movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  * {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* ==========================================================================
-   MEDIA QUERIES — Expansão Mobile-First (Breakpoint da Equipe Prisma: 768px)
-   ========================================================================== */
+/* tablet a partir de 768px */
 @media (min-width: 768px) {
-  #menu,
-  .menu-abas {
+  #menu{
     grid-template-columns: repeat(4, 1fr);
     gap: 0.75rem;
   }
@@ -535,7 +432,7 @@ footer {
     font-size: 2.5rem;
   }
 
-  #empresa > table > tbody > tr {
+  #empresa table tr {
     display: grid;
     grid-template-columns: 12rem 1fr;
     gap: 2rem;
@@ -543,19 +440,21 @@ footer {
 
   #empresa table table tr {
     grid-template-columns: repeat(3, 1fr);
+    gap: var(--prisma-espaco);
   }
 
   #catalogo {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  #contato > table > tbody > tr,
-  .grade-contato {
-    grid-template-columns: 1.2fr 1fr;
-    gap: 2.5rem;
+  #contato table tr {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
   }
 }
 
+/* desktop a partir de 1024px */
 @media (min-width: 1024px) {
   #catalogo {
     grid-template-columns: repeat(4, 1fr);
